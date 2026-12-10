@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barber 228 — Coupe & barbe à Lomé</title>
+<meta name="description" content="Barbershop à Lomé : coupe, dégradé, barbe et soins. Sans rendez-vous, du lundi au samedi.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --black:#0A0A0A;
+    --coal:#121212;
+    --steel:#1B1B1B;
+    --line:#2A2A2A;
+    --white:#F4F2ED;
+    --muted:#9B9B94;
+    --gold:#C8A45C;
+    --gold-bright:#E0C07E;
+    --max:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--black);color:var(--white);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .display{font-family:"Arial Black","Helvetica Neue",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.03em;line-height:.9}
+
+  .demo-bar{
+    background:var(--gold);color:#141006;font-size:11.5px;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    padding:8px 14px;text-align:center;
+  }
+  .demo-bar a{border-bottom:1px solid rgba(20,16,6,.5);white-space:nowrap}
+  .demo-bar a:hover{border-color:#141006}
+
+  header{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{width:40px;height:40px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:"Arial Black",sans-serif;font-size:14px;letter-spacing:-.05em}
+  .brand-name{font-family:"Arial Black",sans-serif;font-size:20px;letter-spacing:.02em;line-height:1}
+  .brand-sub{display:block;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+  .nav-links{display:flex;align-items:center;gap:30px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .nav-links a{color:#C9C6BE;transition:color .2s}
+  .nav-links a:hover{color:var(--gold-bright)}
+  .nav-links a.btn{color:#121006}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--gold);color:#121006;border:1px solid var(--gold);
+    padding:14px 26px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    transition:background .2s,color .2s,transform .2s;
+  }
+  .btn:hover{background:var(--gold-bright);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--white);border-color:#3A3A3A}
+  .btn-ghost:hover{background:var(--white);color:var(--black);border-color:var(--white)}
+  .btn-sm{padding:10px 18px;font-size:11px}
+
+  .hero{position:relative;min-height:calc(100vh - 106px);display:flex;align-items:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.25) 35%,rgba(10,10,10,.92) 100%)}
+  .hero-inner{position:relative;z-index:2;width:100%;padding:90px 24px 54px;max-width:var(--max);margin:0 auto}
+  .hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:20px}
+  .hero-tag::before{content:"";width:30px;height:1px;background:var(--gold)}
+  .hero h1{font-size:clamp(4.4rem,12vw,10.5rem);margin-bottom:18px}
+  .hero h1 span{color:var(--gold)}
+  .hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:36px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.16);padding-top:24px}
+  .hero-bottom p{max-width:42ch;color:#D6D2C7;font-size:15px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-side{position:absolute;right:24px;top:110px;z-index:2;text-align:right;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,242,237,.7);line-height:2}
+  .hero-side b{color:var(--gold-bright);display:block;font-weight:600}
+
+  .ticker{background:var(--gold);color:#121006;overflow:hidden}
+  .ticker-track{display:flex;width:max-content;animation:slide 26s linear infinite}
+  .ticker span{display:inline-flex;align-items:center;gap:26px;padding:11px 26px;font-family:"Arial Black",sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+  .ticker span::after{content:"✕";font-family:"Segoe UI",sans-serif;font-size:10px;opacity:.65}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+  section{padding:100px 0}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
+  .kicker{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:22px;height:1px;background:var(--gold)}
+  h2{font-family:"Arial Black",sans-serif;text-transform:uppercase;font-size:clamp(2.1rem,4.6vw,3.9rem);line-height:.95;letter-spacing:-.03em}
+  h2 em{font-style:normal;color:var(--gold)}
+  .section-head p{color:var(--muted);font-size:14px;max-width:34ch}
+
+  .services{border-top:1px solid var(--line);background:var(--coal)}
+  .service-list{border-top:1px solid var(--line)}
+  .service{
+    display:grid;grid-template-columns:64px 1fr auto auto;gap:24px;align-items:center;
+    padding:24px 4px;border-bottom:1px solid var(--line);
+    transition:background .25s,padding .25s;
+  }
+  .service:hover{background:#171717;padding-left:14px;padding-right:14px}
+  .num{font-family:"Arial Black",sans-serif;font-size:13px;color:#575752}
+  .service h3{font-family:"Arial Black",sans-serif;text-transform:uppercase;font-size:clamp(1.05rem,2vw,1.5rem);letter-spacing:-.02em}
+  .service p{color:var(--muted);font-size:13px;margin-top:3px}
+  .service .price{font-family:"Arial Black",sans-serif;font-size:clamp(1.1rem,2vw,1.5rem);color:var(--gold-bright);white-space:nowrap}
+  .service .book{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9C6BE;border-bottom:1px solid #444;padding-bottom:3px;white-space:nowrap}
+  .service .book:hover{color:var(--gold-bright);border-color:var(--gold)}
+  .service-note{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  .service-note a{color:var(--gold-bright);border-bottom:1px solid rgba(200,164,92,.4)}
+
+  .gallery{background:var(--black)}
+  .gallery-grid{display:grid;grid-template-columns:1.4fr .6fr;grid-template-rows:250px 250px;gap:12px}
+  .g-item{position:relative;overflow:hidden;background:#1c1c1c}
+  .g-item:first-child{grid-row:1 / span 2}
+  .g-item img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+  .g-item:hover img{transform:scale(1.04);filter:grayscale(0)}
+  .g-item span{position:absolute;left:16px;bottom:14px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;background:rgba(10,10,10,.7);padding:5px 10px;border-left:2px solid var(--gold)}
+
+  .about{background:var(--steel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about-img{position:relative}
+  .about-img img{width:100%;height:520px;object-fit:cover;filter:grayscale(.2)}
+  .about-img::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid rgba(200,164,92,.45);z-index:-1}
+  .about-copy h2{margin-bottom:22px}
+  .about-copy p{color:#B9B6AC;font-size:14.5px;margin-bottom:16px;max-width:48ch}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);margin-top:30px;padding-top:24px}
+  .stat b{display:block;font-family:"Arial Black",sans-serif;font-size:26px;color:var(--gold-bright);line-height:1;margin-bottom:5px}
+  .stat span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  .visit{background:var(--black)}
+  .visit-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px}
+  .info-row{display:flex;justify-content:space-between;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .info-row .label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding-top:4px;min-width:100px}
+  .info-row .value{text-align:right;font-size:14.5px;color:#D6D2C7}
+  .info-row .value b{display:block;color:var(--white)}
+  .info-row .value span{color:var(--muted);font-size:12.5px}
+  .visit-card{background:var(--gold);color:#141006;padding:38px}
+  .visit-card .kicker{color:#141006}
+  .visit-card .kicker::before{background:#141006}
+  .visit-card h3{font-family:"Arial Black",sans-serif;text-transform:uppercase;font-size:30px;line-height:1;margin-bottom:14px}
+  .visit-card p{font-size:14px;margin-bottom:22px;color:#3A2E12}
+  .visit-card .btn{background:#141006;color:var(--white);border-color:#141006;width:100%}
+  .visit-card .btn:hover{background:#2A210C;border-color:#2A210C}
+  .visit-card small{display:block;margin-top:12px;font-size:11px;color:#4A3A14;text-align:center}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;font-size:12px;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+  .foot b{font-family:"Arial Black",sans-serif;color:var(--white);font-size:16px;letter-spacing:.02em;display:block;margin-bottom:4px}
+  .foot .demo-note{max-width:440px}
+  .foot .demo-note a{color:var(--gold-bright);border-bottom:1px solid rgba(200,164,92,.4)}
+
+  .sticky{display:none}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media (max-width:980px){
+    .hero{min-height:78vh}
+    .hero-side{display:none}
+    .service{grid-template-columns:42px 1fr auto;gap:16px}
+    .service .book{display:none}
+    .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:320px 220px}
+    .g-item:first-child{grid-column:1 / -1;grid-row:auto}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .about-img img{height:380px}
+    .visit-grid{grid-template-columns:1fr;gap:36px}
+    .nav-links a:not(.btn){display:none}
+  }
+  @media (max-width:640px){
+    .demo-bar{font-size:9.5px;letter-spacing:.04em;gap:8px;padding:7px 10px}
+    .nav{height:64px}
+    header .btn{display:none}
+    section{padding:72px 0}
+    .hero{min-height:82vh}
+    .hero-inner{padding:70px 20px 40px}
+    .hero h1{font-size:clamp(4rem,20vw,6rem)}
+    .hero-bottom p{font-size:14px}
+    .hero-actions{width:100%}
+    .hero-actions .btn{flex:1;justify-content:center;padding:13px 14px;font-size:10.5px}
+    .service{grid-template-columns:32px 1fr;gap:12px;padding:20px 2px}
+    .service .price{grid-column:2;font-size:1.05rem;margin-top:2px}
+    .service p{font-size:12px}
+    .gallery-grid{grid-template-columns:1fr;grid-template-rows:300px 210px 210px}
+    .g-item:first-child{grid-column:auto}
+    .about-img img{height:300px}
+    .stats{gap:12px}
+    .stat b{font-size:21px}
+    .info-row{flex-direction:column;gap:6px}
+    .info-row .value{text-align:left}
+    .visit-card{padding:28px 22px}
+    footer{padding-bottom:92px}
+    .sticky{
+      position:fixed;left:0;right:0;bottom:0;z-index:50;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(10,10,10,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+    }
+    .sticky.show{display:flex}
+    .sticky .btn{width:100%}
+  }
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<div class="demo-bar">
+  <span>Maquette de démonstration</span>
+  <a href="https://wa.me/22890887554?text=Bonjour%2C%20je%20veux%20la%20m%C3%AAme%20page%20pour%20mon%20barbershop." target="_blank" rel="noopener">Je veux la même page →</a>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Barber 228, accueil">
+      <span class="brand-mark">B228</span>
+      <span>
+        <span class="brand-name">Barber 228</span>
+        <span class="brand-sub">Coupe · Barbe · Lomé</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#salon">Le salon</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-sm" href="https://wa.me/22890887554?text=Bonjour%2C%20je%20veux%20r%C3%A9server%20une%20coupe." data-wa="Bonjour, je veux réserver une coupe chez Barber 228.">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="hero-bg">
+      <img src="assets/barber-hero.jpg" alt="Intérieur du barbershop Barber 228 à Lomé" fetchpriority="high">
+    </div>
+    <div class="hero-side">
+      <b>Lomé · Togo</b>
+      Lun–Sam<br>
+      9h — 20h<br>
+      Sans rendez-vous
+    </div>
+    <div class="hero-inner">
+      <span class="hero-tag">Barbershop · Lomé</span>
+      <h1 class="display">Barber<br><span>228</span></h1>
+      <div class="hero-bottom">
+        <p>Coupe nette, dégradé précis, barbe travaillée. Une chaise, un barbier, zéro temps mort. Passez quand vous voulez.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://wa.me/22890887554?text=Bonjour%2C%20je%20veux%20r%C3%A9server%20une%20coupe." data-wa="Bonjour, je veux réserver une coupe chez Barber 228.">Réserver sur WhatsApp</a>
+          <a class="btn btn-ghost" href="#services">Voir les tarifs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Coupe</span><span>Dégradé</span><span>Barbe</span><span>Rasage</span><span>Soin</span><span>Coupe enfant</span>
+      <span>Coupe</span><span>Dégradé</span><span>Barbe</span><span>Rasage</span><span>Soin</span><span>Coupe enfant</span>
+    </div>
+  </div>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">Tarifs</div>
+          <h2>Le prix affiché<br>est le prix payé.</h2>
+        </div>
+        <p>Pas de supplément surprise. Le tarif est confirmé avant de commencer.</p>
+      </div>
+
+      <div class="service-list">
+        <div class="service reveal">
+          <span class="num">01</span>
+          <div><h3>Coupe classique</h3><p>Ciseaux et tondeuse, dégradé propre, finitions au rasoir.</p></div>
+          <span class="price">4 000 F</span>
+          <a class="book" href="https://wa.me/22890887554?text=Bonjour%2C%20je%20veux%20une%20coupe%20classique." data-wa="Bonjour, je veux une coupe classique.">Réserver</a>
+        </div>
+        <div class="service reveal">
+          <span class="num">02</span>
+          <div><h3>Coupe + barbe</h3><p>La formule complète : coupe, contours, barbe taillée et serviette chaude.</p></div>
+          <span class="price">7 000 F</span>
+          <a class="book" href="https://wa.me/22890887554?text=Bonjour%2C%20je%20veux%20coupe%20%2B%20barbe." data-wa="Bonjour, je veux coupe + barbe.">Réserver</a>
+        </div>
+        <div class="service reveal">
+          <span class="num">03</span>
+          <div><h3>Dégradé</h3><p>Fade bas, moyen ou haut, travaillé à la tondeuse et au rasoir.</p></div>
+          <span class="price">5 000 F</span>
+          <a class="book" href="https://wa.me/22890887554?text=Bonjour%2C%20je%20veux%20un%20d%C3%A9grad%C3%A9." data-wa="Bonjour, je veux un dégradé.">Réserver</a>
+        </div>
+        <div class="service reveal">
+          <span class="num">04</span>
+          <div><h3>Barbe seule</h3><p>Contours au rasoir, taille, huile et serviette chaude.</p></div>
+          <span class="price">3 000 F</span>
+          <a class="book" href="https://wa.me/22890887554?text=Bonjour%2C%20je%20veux%20tailler%20ma%20barbe." data-wa="Bonjour, je veux tailler ma barbe.">Réserver</a>
+        </div>
+        <div class="service reveal">
+          <span class="num">05</span>
+          <div><h3>Rasage complet</h3><p>Rasage traditionnel au coupe-chou, serviette chaude et baume.</p></div>
+          <span class="price">2 500 F</span>
+          <a class="book" href="https://wa.me/22890887554?text=Bonjour%2C%20je%20veux%20un%20rasage%20complet." data-wa="Bonjour, je veux un rasage complet.">Réserver</a>
+        </div>
+        <div class="service reveal">
+          <span class="num">06</span>
+          <div><h3>Coupe enfant</h3><p>Patience et précision pour les moins de 12 ans.</p></div>
+          <span class="price">3 000 F</span>
+          <a class="book" href="https://wa.me/22890887554?text=Bonjour%2C%20je%20veux%20une%20coupe%20enfant." data-wa="Bonjour, je veux une coupe enfant.">Réserver</a>
+        </div>
+      </div>
+      <p class="service-note">Paiement <strong>T-Money</strong>, <strong>Flooz</strong> ou espèces. <a href="https://wa.me/22890887554?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20les%20tarifs." data-wa="Bonjour, j'ai une question sur les tarifs.">Une question ? Écrivez-nous.</a></p>
+    </div>
+  </section>
+
+  <section class="gallery" id="galerie">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">Galerie</div>
+          <h2>Le résultat<br>avant les mots.</h2>
+        </div>
+        <p>Quelques coupes réalisées au salon. Vos propres photos seront ajoutées ici.</p>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="g-item">
+          <img src="assets/barber-cut.jpg" alt="Barbier réalisant une coupe précise" loading="lazy">
+          <span>Coupe signature</span>
+        </div>
+        <div class="g-item">
+          <img src="assets/barber-fade.jpg" alt="Dégradé net réalisé à la tondeuse" loading="lazy">
+          <span>Dégradé</span>
+        </div>
+        <div class="g-item">
+          <img src="assets/barber-tools.jpg" alt="Ciseaux et matériel de barbier" loading="lazy">
+          <span>Précision</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="salon">
+    <div class="wrap about-grid">
+      <div class="about-img reveal">
+        <img src="assets/barber-fade.jpg" alt="Client de Barber 228 après un dégradé" loading="lazy">
+      </div>
+      <div class="about-copy reveal">
+        <div class="kicker">Le salon</div>
+        <h2>Une coupe franche.<br>Une ambiance <em>228</em>.</h2>
+        <p>Barber 228, c'est un barbershop de quartier où l'on vient pour la coupe, et où l'on reste pour l'ambiance. Musique, bonne humeur, et un travail propre.</p>
+        <p>On prend le temps de comprendre ce que vous voulez avant de toucher aux ciseaux. Et si vous hésitez, on vous conseille selon votre visage et votre style.</p>
+        <div class="stats">
+          <div class="stat"><b>6j/7</b><span>Ouvert</span></div>
+          <div class="stat"><b>30min</b><span>Par coupe</span></div>
+          <div class="stat"><b>0</b><span>Rendez-vous obligatoire</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">Nous trouver</div>
+          <h2>Passez.<br>On s'occupe du reste.</h2>
+        </div>
+      </div>
+      <div class="visit-grid">
+        <div class="reveal">
+          <div class="info-row">
+            <div class="label">Adresse</div>
+            <div class="value"><b>Bd du 13 Janvier</b><span>Lomé, Togo — près du carrefour</span></div>
+          </div>
+          <div class="info-row">
+            <div class="label">Horaires</div>
+            <div class="value"><b>Lundi – Samedi · 9h à 20h</b><span>Dimanche fermé</span></div>
+          </div>
+          <div class="info-row">
+            <div class="label">Accès</div>
+            <div class="value"><b>Sans rendez-vous</b><span>Réservation WhatsApp conseillée le samedi</span></div>
+          </div>
+          <div class="info-row" style="border-bottom:0">
+            <div class="label">Paiement</div>
+            <div class="value"><b>T-Money · Flooz · espèces</b><span>Paiement après la coupe</span></div>
+          </div>
+        </div>
+        <div class="visit-card reveal">
+          <div class="kicker">Réservation</div>
+          <h3>Votre chaise<br>vous attend.</h3>
+          <p>Envoyez « coupe » sur WhatsApp. On vous confirme le meilleur créneau en quelques minutes.</p>
+          <a class="btn" href="https://wa.me/22890887554?text=Bonjour%2C%20je%20veux%20r%C3%A9server%20une%20coupe." data-wa="Bonjour, je veux réserver une coupe chez Barber 228.">Réserver sur WhatsApp</a>
+          <small>Réponse pendant les heures d'ouverture</small>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>Barber 228</b>
+      Coupe · Barbe · Lomé, Togo
+    </div>
+    <div class="demo-note">
+      Cette page est une <strong>maquette de démonstration</strong>. Votre version personnalisée — avec votre nom, vos photos, vos tarifs et votre numéro — est livrée en 48h.<br>
+      <a href="https://wa.me/22890887554?text=Bonjour%2C%20je%20veux%20une%20page%20comme%20celle-ci%20pour%20mon%20barbershop." target="_blank" rel="noopener">Demander ma page →</a>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="btn" href="https://wa.me/22890887554?text=Bonjour%2C%20je%20veux%20r%C3%A9server%20une%20coupe." data-wa="Bonjour, je veux réserver une coupe chez Barber 228.">Réserver sur WhatsApp</a>
+</div>
+
+<script>
+  (function () {
+    var phone = "22890887554";
+    document.querySelectorAll("[data-wa]").forEach(function (el) {
+      var msg = el.getAttribute("data-wa") || "Bonjour";
+      el.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+      el.target = "_blank";
+      el.rel = "noopener";
+    });
+
+    var sticky = document.querySelector(".sticky");
+    if (sticky) {
+      var toggleSticky = function () {
+        sticky.classList.toggle("show", window.scrollY > 520);
+      };
+      window.addEventListener("scroll", toggleSticky, { passive: true });
+      toggleSticky();
+    }
+
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
