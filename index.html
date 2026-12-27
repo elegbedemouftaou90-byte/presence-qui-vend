@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Présence qui vend — Page web + Google + WhatsApp en 48h | Lomé</title>
-<meta name="description" content="Page web, fiche Google et WhatsApp Business pour les salons de coiffure de Lomé. Livré en 48h, prix fixe, paiement Mobile Money.">
+<meta name="description" content="Page web, fiche Google et WhatsApp Business pour les salons de coiffure de Lomé. Livré en 48h, prix fixe. Offre de lancement -20 % jusqu'au 31/01/2027.">
 <meta name="theme-color" content="#14532D">
 
 <style>
@@ -67,6 +67,13 @@
   .btn-gold{background:var(--gold);border-color:var(--gold);color:#1d1608}
   .btn-gold:hover{background:#c99a3c}
 
+  /* ---- PROMO ---- */
+  .promo-bar{background:#E6C879;color:#132410;text-align:center;padding:10px 18px;font-size:.88rem;font-weight:600;letter-spacing:.01em}
+  .promo-bar strong{font-weight:800}
+  .promo-pill{display:inline-flex;align-items:center;gap:9px;background:var(--gold-soft);border:1px solid rgba(185,138,47,.45);color:#5c4410;border-radius:999px;padding:6px 14px 6px 7px;font-size:.85rem;font-weight:600;text-decoration:none;margin:0 0 22px}
+  .promo-pill b{background:var(--gold);color:#1d1608;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:800}
+  .promo-pill:hover{background:#f0e2bf}
+
   /* ---- NAV ---- */
   .nav{padding:22px 0;border-bottom:1px solid var(--line);background:rgba(247,244,236,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
   .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -82,7 +89,7 @@
   .hero{padding:84px 0 90px;overflow:hidden}
   .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
   .hero h1 em{font-style:italic;color:var(--green)}
-  .hero .lead{margin:24px 0 32px}
+  .hero .lead{margin:24px 0 18px}
   .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
   .trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:.85rem;color:var(--muted)}
   .trust span{display:inline-flex;align-items:center;gap:7px}
@@ -125,8 +132,12 @@
   @media(max-width:860px){.problem-grid{grid-template-columns:1fr}}
 
   /* ---- PACKS ---- */
-  .packs-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+  .packs-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:36px}
   .packs-head .lead{margin:0}
+  .promo-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;background:var(--gold-soft);border:1px solid rgba(185,138,47,.45);border-radius:16px;padding:16px 22px;margin:-14px 0 32px}
+  .promo-banner .main{font-size:1.02rem;font-weight:600}
+  .promo-banner .main strong{color:var(--green);font-weight:800}
+  .promo-banner .sub{font-size:.82rem;color:var(--muted)}
   .pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
   .pack{
     background:var(--white);border:1px solid var(--line);border-radius:22px;
@@ -139,12 +150,17 @@
     letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap;
   }
   .pack h3{margin-bottom:4px}
+  .pack .save{position:absolute;top:16px;right:16px;background:var(--gold);color:#1d1608;font-size:.72rem;font-weight:800;letter-spacing:.03em;padding:5px 10px;border-radius:999px;line-height:1}
   .pack .for{font-size:.88rem;color:var(--muted);margin-bottom:22px;min-height:44px}
   .pack.featured .for{color:rgba(255,255,255,.75)}
-  .price{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+  .price{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
   .price strong{font-family:var(--serif);font-size:2rem;font-weight:400;letter-spacing:-.02em}
   .price span{font-size:.78rem;color:var(--muted)}
   .pack.featured .price span{color:rgba(255,255,255,.7)}
+  .pack .old-price{font-size:.8rem;color:var(--muted);margin:0 0 4px}
+  .pack .old-price s{text-decoration-thickness:1.5px;text-decoration-color:#b03a2e}
+  .pack.featured .old-price{color:rgba(255,255,255,.72)}
+  .pack.featured .old-price s{text-decoration-color:#e6c879}
   .usd{font-size:.8rem;color:var(--muted);margin-bottom:22px}
   .pack.featured .usd{color:rgba(255,255,255,.65)}
   .pack ul{list-style:none;padding:0;margin:0 0 28px;flex:1}
@@ -244,6 +260,8 @@
 </head>
 <body>
 
+<div class="promo-bar">Offre de lancement : <strong>−20 %</strong> sur les 3 packs jusqu'au 31 janvier 2027</div>
+
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top">
@@ -269,6 +287,7 @@
         <span class="eyebrow">Pour les salons de coiffure de Lomé</span>
         <h1>Vos clients vous cherchent sur Google.<br><em>Ils trouvent un autre salon.</em></h1>
         <p class="lead">Page web, fiche Google et WhatsApp Business pour votre salon à Lomé. Livré en 48h, prix fixe, sans abonnement surprise.</p>
+        <a class="promo-pill" href="#packs"><b>−20 %</b> Offre de lancement jusqu'au 31 janvier 2027</a>
         <div class="hero-actions">
           <a class="btn" href="https://wa.me/22878185852?text=Bonjour%2C%20je%20veux%20une%20maquette%20gratuite%20pour%20mon%20salon." target="_blank" rel="noopener">Demander une maquette gratuite</a>
           <a class="btn btn-ghost" href="#packs">Voir les tarifs</a>
@@ -344,12 +363,19 @@
         <p class="lead">Pas de devis surprise, pas d'abonnement caché. 50 % à la commande, 50 % à la livraison.</p>
       </div>
 
+      <div class="promo-banner">
+        <div class="main"><strong>Offre de lancement : −20 %</strong> sur les 3 packs</div>
+        <div class="sub">Du 28 décembre 2026 au 31 janvier 2027 inclus · pour toute commande dont l'acompte est reçu avant le 31/01/2027</div>
+      </div>
+
       <div class="pack-grid">
         <article class="pack">
+          <span class="save">−20 %</span>
           <h3>Démarrage</h3>
           <p class="for">Pour être trouvé et contacté dès cette semaine.</p>
-          <div class="price"><strong>150 000</strong><span>FCFA</span></div>
-          <div class="usd">≈ 250 $ · paiement unique</div>
+          <div class="price"><strong>120 000</strong><span>FCFA</span></div>
+          <div class="old-price">au lieu de <s>150 000 FCFA</s></div>
+          <div class="usd">≈ 200 $ · paiement unique</div>
           <ul>
             <li>Page web 1 page avec prestations et tarifs</li>
             <li>Fiche Google Business optimisée</li>
@@ -358,15 +384,17 @@
             <li>Livraison en 48h</li>
             <li>1 série de retouches incluse</li>
           </ul>
-          <a class="btn btn-ghost" href="https://wa.me/22878185852?text=Bonjour%2C%20je%20veux%20le%20pack%20D%C3%A9marrage%20%C3%A0%20150%20000%20FCFA." target="_blank" rel="noopener">Choisir Démarrage</a>
+          <a class="btn btn-ghost" href="https://wa.me/22878185852?text=Bonjour%2C%20je%20veux%20le%20pack%20D%C3%A9marrage%20%C3%A0%20120%20000%20FCFA%20(offre%20de%20lancement%20-20%20%25)." target="_blank" rel="noopener">Choisir Démarrage</a>
         </article>
 
         <article class="pack featured">
           <span class="tag">Le plus choisi</span>
+          <span class="save">−20 %</span>
           <h3>Croissance</h3>
           <p class="for">Pour remplir votre agenda et votre salle.</p>
-          <div class="price"><strong>350 000</strong><span>FCFA</span></div>
-          <div class="usd">≈ 580 $ · paiement unique</div>
+          <div class="price"><strong>280 000</strong><span>FCFA</span></div>
+          <div class="old-price">au lieu de <s>350 000 FCFA</s></div>
+          <div class="usd">≈ 465 $ · paiement unique</div>
           <ul>
             <li>Tout le pack Démarrage</li>
             <li>Site 5 pages complet</li>
@@ -376,14 +404,16 @@
             <li>Formation 1h incluse</li>
             <li>Livraison en 5 jours</li>
           </ul>
-          <a class="btn" href="https://wa.me/22878185852?text=Bonjour%2C%20je%20veux%20le%20pack%20Croissance%20%C3%A0%20350%20000%20FCFA." target="_blank" rel="noopener">Choisir Croissance</a>
+          <a class="btn" href="https://wa.me/22878185852?text=Bonjour%2C%20je%20veux%20le%20pack%20Croissance%20%C3%A0%20280%20000%20FCFA%20(offre%20de%20lancement%20-20%20%25)." target="_blank" rel="noopener">Choisir Croissance</a>
         </article>
 
         <article class="pack">
+          <span class="save">−20 %</span>
           <h3>Signature</h3>
           <p class="for">Pour vendre et réserver pendant que vous servez.</p>
-          <div class="price"><strong>750 000</strong><span>FCFA</span></div>
-          <div class="usd">≈ 1 250 $ · paiement unique</div>
+          <div class="price"><strong>600 000</strong><span>FCFA</span></div>
+          <div class="old-price">au lieu de <s>750 000 FCFA</s></div>
+          <div class="usd">≈ 1 000 $ · paiement unique</div>
           <ul>
             <li>Tout le pack Croissance</li>
             <li>Réservation WhatsApp automatisée</li>
@@ -392,11 +422,11 @@
             <li>Tableau de bord des contacts reçus</li>
             <li>Livraison en 7 jours</li>
           </ul>
-          <a class="btn btn-ghost" href="https://wa.me/22878185852?text=Bonjour%2C%20je%20veux%20le%20pack%20Signature%20%C3%A0%20750%20000%20FCFA." target="_blank" rel="noopener">Choisir Signature</a>
+          <a class="btn btn-ghost" href="https://wa.me/22878185852?text=Bonjour%2C%20je%20veux%20le%20pack%20Signature%20%C3%A0%20600%20000%20FCFA%20(offre%20de%20lancement%20-20%20%25)." target="_blank" rel="noopener">Choisir Signature</a>
         </article>
       </div>
 
-      <p class="pack-note">Grands salons, spas, instituts : devis sur mesure à partir de 1 500 000 FCFA. <a href="https://wa.me/22878185852?text=Bonjour%2C%20je%20veux%20un%20devis%20sur%20mesure." target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Demander un devis</a>.</p>
+      <p class="pack-note">Grands salons, spas, instituts : devis sur mesure à partir de 1 500 000 FCFA (hors offre de lancement). <a href="https://wa.me/22878185852?text=Bonjour%2C%20je%20veux%20un%20devis%20sur%20mesure." target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Demander un devis</a>.</p>
     </div>
   </section>
 
@@ -485,6 +515,10 @@
         <h2>Avant de m'écrire.</h2>
       </div>
       <div class="faq">
+        <details open>
+          <summary>Y a-t-il une promotion en ce moment ?</summary>
+          <p>Oui : offre de lancement −20 % sur les 3 packs, du 28 décembre 2026 au 31 janvier 2027 inclus, pour toute commande dont l'acompte est reçu avant le 31 janvier 2027. Démarrage 120 000 FCFA au lieu de 150 000, Croissance 280 000 au lieu de 350 000, Signature 600 000 au lieu de 750 000. Le sur mesure n'est pas concerné. Après le 31 janvier, les tarifs normaux s'appliquent.</p>
+        </details>
         <details>
           <summary>Je n'ai pas de site. C'est un problème ?</summary>
           <p>Non, c'est le cas le plus fréquent. On part de zéro : page web, fiche Google et WhatsApp Business. Vous n'avez besoin d'aucune compétence technique.</p>
@@ -517,7 +551,7 @@
   <section class="cta-final">
     <div class="wrap">
       <h2>Votre concurrent est déjà sur Google. Soyez là avant lui.</h2>
-      <p>Envoyez-moi le nom de votre salon. Je vous renvoie une maquette gratuite aujourd'hui.</p>
+      <p>Envoyez-moi le nom de votre salon. Offre de lancement −20 % jusqu'au 31 janvier 2027. Je vous renvoie une maquette gratuite aujourd'hui.</p>
       <a class="btn btn-gold" href="https://wa.me/22878185852?text=Bonjour%2C%20je%20veux%20une%20maquette%20gratuite%20pour%20mon%20salon." target="_blank" rel="noopener">Demander ma maquette gratuite</a>
     </div>
   </section>
